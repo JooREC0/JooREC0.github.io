@@ -1,10 +1,6 @@
 ---
 title: About
-description: 소개와 관심 분야를 정리하는 공간.
+description: 이주언(Jueon Lee)의 프로젝트와 활동입니다.
 ---
 
-## 소개를 준비하고 있습니다.
-
-소개와 관심 분야는 곧 이곳에 채워질 예정입니다.
-
-[GitHub 프로필 보기](https://github.com/JooREC0)
+시스템 보안 팀 프로젝트와 웹 개발 개인 프로젝트를 기록합니다. [GitHub 프로필](https://github.com/JooREC0)에서 원문과 활동 내역을 확인할 수 있습니다.

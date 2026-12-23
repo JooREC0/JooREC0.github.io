@@ -1,0 +1,45 @@
+---
+import { portfolioProjects } from '../data/github-profile';
+
+interface Props {
+  heading?: string;
+  showAllLink?: boolean;
+  only?: string;
+}
+
+const { heading = '프로젝트', showAllLink = false, only } = Astro.props;
+const projects = only ? portfolioProjects.filter(({ id }) => id === only) : portfolioProjects;
+---
+<section class="profile-projects" aria-labelledby="profile-projects-heading">
+  <div class="section-heading">
+    <h2 id="profile-projects-heading">{heading}</h2>
+    {showAllLink && <a class="text-link" href="/projects/">프로젝트 페이지</a>}
+  </div>
+  <ul class="project-cards">
+    {projects.map((project) => (
+      <li>
+        <p class="project-meta">{project.category}{project.period && ` · ${project.period}`}</p>
+        <h3><a href={project.url}>{project.title}</a></h3>
+        <p class="project-description">{project.summary}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .profile-projects { padding-block: 1.75rem; }
+  .section-heading h2 { font-size: 1.35rem; }
+  .project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0 1.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .project-cards li { min-width: 0; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .project-meta { color: var(--muted); font-size: .875rem; }
+  h3 { margin: .25rem 0 .4rem; }
+  h3 a { color: var(--accent); }
+  .project-description { color: var(--muted); }
+</style>
