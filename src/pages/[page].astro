@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import ProjectHighlights from '../components/ProjectHighlights.astro';
+import CompetitionRecord from '../components/CompetitionRecord.astro';
 export async function getStaticPaths() {
   return (await getCollection('pages')).map(page => ({ params: { page: page.id }, props: { page } }));
 }
@@ -9,5 +11,8 @@ const { Content } = await render(page);
 ---
 <Layout title={page.data.title} description={page.data.description}>
   <header class="page-heading"><p class="eyebrow">JooREC0 / {page.data.title.toUpperCase()}</p><h1>{page.data.title}<span class="accent">.</span></h1><p>{page.data.description}</p></header>
-  <article class="prose content-page"><Content /></article>
+  {page.id === 'projects' && <ProjectHighlights heading="공개 프로젝트" />}
+  {page.id === 'research' && <ProjectHighlights heading="연구 프로젝트" only="inodefence" />}
+  <article class:list={['prose', { 'content-page': !['about', 'projects', 'research'].includes(page.id) }]}><Content /></article>
+  {page.id === 'about' && <CompetitionRecord />}
 </Layout>

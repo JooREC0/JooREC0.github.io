@@ -1,0 +1,14 @@
+---
+import { competition } from '../data/github-profile';
+---
+<section class="competition" aria-labelledby="competition-heading">
+  <div class="section-heading"><h2 id="competition-heading">수상 및 활동</h2></div>
+  <p><strong>{competition.result}</strong> — {competition.name} <time datetime={competition.month}>({competition.dateLabel})</time></p>
+</section>
+
+<style>
+  .competition { padding-block: 1.4rem; }
+  .section-heading h2 { font-size: 1.35rem; }
+  .competition p { padding-block-start: .85rem; }
+  time { color: var(--muted); white-space: nowrap; }
+</style>
